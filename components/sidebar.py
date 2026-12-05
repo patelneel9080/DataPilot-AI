@@ -5,6 +5,7 @@ def render_sidebar():
     with st.sidebar:
         st.markdown("### DataPilot AI")
         st.caption("From raw data to meaningful decisions.")
+        st.caption("Made by **Raj Wagh**")
         st.divider()
         uploaded = st.file_uploader("Upload dataset", type=["csv", "xlsx", "xls"],
                                      help="CSV or Excel. Maximum 200 MB.")

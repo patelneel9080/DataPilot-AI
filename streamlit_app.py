@@ -14,42 +14,63 @@ from app_pages import overview, data_health, explore, ml_lab, insights, reports
 
 st.markdown("""
 <style>
-:root { --navy: #0b1220; --panel: #111827; --accent: #38bdf8; }
-.stApp { background: #0b1120; }
-[data-testid="stSidebar"] { background: #111827; border-right: 1px solid #1f2937; }
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #aeb8c7; }
-[data-testid="stMetric"] {
-  background: #111827;
-  border: 1px solid #202a3a;
-  border-radius: 10px;
-  padding: 14px;
-  box-shadow: none;
+:root {
+  --ink: #171717;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --surface: #ffffff;
+  --subtle: #f5f5f5;
 }
-[data-testid="stMetricLabel"] { color: #96a0b4; }
-[data-testid="stMetricValue"] { color: #f8fafc; font-size: 1.55rem; }
-.stButton>button, .stDownloadButton>button {
+.stApp { background: var(--surface); color: var(--ink); }
+header[data-testid="stHeader"] { background: rgba(255, 255, 255, .96); }
+[data-testid="stSidebar"] {
+  background: #fafafa;
+  border-right: 1px solid var(--line);
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: var(--muted); }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .75rem; }
+[data-testid="stMetric"] {
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  border: 1px solid #334155;
-  background: #172033;
-  color: #f8fafc;
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .025);
+}
+[data-testid="stMetricLabel"] { color: var(--muted); }
+[data-testid="stMetricValue"] { color: var(--ink); font-size: 1.55rem; }
+.stButton>button, .stDownloadButton>button {
+  border-radius: 7px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: var(--ink);
+  transition: background .15s ease, border-color .15s ease;
 }
 .stButton>button[kind="primary"], .stDownloadButton>button[kind="primary"] {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #171717;
+  border-color: #171717;
+  color: #ffffff;
 }
-.block-container { padding-top: 1.5rem; padding-bottom: 2.5rem; max-width: 1180px; }
-h1, h2, h3 { letter-spacing: -0.02em; }
-[data-testid="stDataFrame"] { border: 1px solid #202a3a; border-radius: 8px; }
-.creator-credit {
-  position: fixed; bottom: 14px; left: 18px; z-index: 999;
-  color: #8792a5; font-size: 12px; font-weight: 500;
+.stButton>button:hover, .stDownloadButton>button:hover {
+  border-color: #737373;
+  background: #f5f5f5;
 }
-.creator-credit span { color: #60a5fa; }
+.stButton>button[kind="primary"]:hover { background: #404040; color: #ffffff; }
+.block-container { padding-top: 1.6rem; padding-bottom: 2.5rem; max-width: 1180px; }
+h1, h2, h3 { letter-spacing: -0.035em; color: var(--ink); }
+h1 { font-weight: 650; }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 8px; }
+[data-testid="stAlert"] {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--subtle);
+  color: var(--ink);
+}
+[data-testid="stAlert"] svg { filter: grayscale(1); }
+hr { border-color: var(--line); }
 </style>
 """, unsafe_allow_html=True)
 
 render_sidebar()
-st.markdown('<div class="creator-credit">Made by <span>Raj Wagh</span></div>', unsafe_allow_html=True)
 
 pending = st.session_state.get("pending_upload")
 if pending is not None and st.session_state.get("df") is None:

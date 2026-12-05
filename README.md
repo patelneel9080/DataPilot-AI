@@ -1,5 +1,9 @@
 # DataPilot AI
 
+**From raw data to meaningful decisions.**
+
+Made by **Raj Wagh**.
+
 DataPilot AI is a functional, no-code Streamlit application for data quality analysis, exploration, machine learning experiments, insight generation, and professional reporting.
 
 > DataPilot AI uses only the uploaded dataset. It does not use external APIs or permanently store uploaded data.
@@ -14,10 +18,15 @@ DataPilot AI is a functional, no-code Streamlit application for data quality ana
 - Classification and regression model comparison
 - Stratified splits where appropriate, preprocessing pipelines, cross-validation, and leakage warnings
 - Rule-based insights and professional PDF reports
+- Minimal black-and-white interface for clear, distraction-free analysis
 
 ## Project structure
 
 The application separates UI pages, core data/ML/report logic, reusable components, utilities, and tests. The Streamlit entrypoint is `streamlit_app.py`.
+
+## Screenshots
+
+Screenshots of Overview, Explore, ML Lab, and Reports can be added here as the product evolves.
 
 ## Local setup
 
@@ -32,7 +41,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Open the local URL printed by Streamlit (normally `http://localhost:8501`).
+Open the local URL printed by Streamlit (normally `http://localhost:8501`). The `.streamlit/config.toml` file applies the app-wide light monochrome theme.
 
 ## Tests
 
@@ -40,7 +49,7 @@ Open the local URL printed by Streamlit (normally `http://localhost:8501`).
 pytest -q
 ```
 
-## Upload with GitHub
+## Publish on GitHub
 
 ```bash
 git init
@@ -51,7 +60,7 @@ git remote add origin <your-github-repository-url>
 git push -u origin main
 ```
 
-Do not commit `.venv`, uploaded datasets, or generated PDF/CSV files. The supplied `.gitignore` excludes common generated artifacts.
+For an existing checkout, commit the changes and push with `git push`. Do not commit `.venv`, uploaded datasets, or generated PDF/CSV files. The supplied `.gitignore` excludes common generated artifacts.
 
 ## Deploy to Streamlit Community Cloud
 

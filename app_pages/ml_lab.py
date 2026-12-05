@@ -76,21 +76,26 @@ def render():
                     fig = px.scatter(plot_df, x="Actual", y="Predicted")
                     fig.add_shape(type="line", x0=plot_df["Actual"].min(), y0=plot_df["Actual"].min(),
                                   x1=plot_df["Actual"].max(), y1=plot_df["Actual"].max(),
-                                  line=dict(dash="dash", color="#94a3b8"))
-                    fig.update_layout(template="plotly_dark")
+                                  line=dict(dash="dash", color="#737373"))
+                    fig.update_traces(marker_color="#171717")
+                    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)",
+                                      font=dict(color="#171717"))
                     st.plotly_chart(fig, use_container_width=True)
                 else:
                     cm = best_result["confusion_matrix"]
                     if cm is not None:
                         fig = px.imshow(cm, text_auto=True, labels={"x": "Predicted", "y": "Actual"},
-                                        title="Confusion matrix")
-                        fig.update_layout(template="plotly_dark")
+                                        title="Confusion matrix", color_continuous_scale="Greys")
+                        fig.update_layout(template="plotly_white",
+                                          paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#171717"))
                         st.plotly_chart(fig, use_container_width=True)
             importance = feature_importance(best_result)
             if not importance.empty:
                 st.subheader("Feature importance")
                 st.caption("For tree and linear models; preprocessing-generated names are shown.")
-                fig = px.bar(importance.head(15), x="importance", y="feature", orientation="h")
-                fig.update_layout(template="plotly_dark", yaxis={"categoryorder": "total ascending"})
+                fig = px.bar(importance.head(15), x="importance", y="feature", orientation="h",
+                             color_discrete_sequence=["#404040"])
+                fig.update_layout(template="plotly_white", yaxis={"categoryorder": "total ascending"},
+                                  paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#171717"))
                 st.plotly_chart(fig, use_container_width=True)
             st.caption("Held-out test performance is an estimate for this dataset, not a guarantee of real-world performance.")

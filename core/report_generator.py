@@ -102,7 +102,7 @@ def generate_pdf_report(df, issues, insights, ml_result=None, profile=None, figu
         missing = missing[missing > 0].sort_values(ascending=False).head(15)
         chart = BytesIO()
         fig, ax = plt.subplots(figsize=(7, 3.2))
-        ax.bar(missing.index.astype(str), missing.values, color="#38bdf8")
+        ax.bar(missing.index.astype(str), missing.values, color="#404040")
         ax.set_title("Missing values by column")
         ax.tick_params(axis="x", rotation=45)
         fig.tight_layout()
