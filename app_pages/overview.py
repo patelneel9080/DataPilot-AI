@@ -2,6 +2,7 @@ import streamlit as st
 import plotly.express as px
 from core.data_profiler import profile_dataframe
 from core.quality_scorer import quality_score
+from core.theme import apply_plotly_theme
 from utils.formatters import format_bytes
 
 
@@ -38,16 +39,14 @@ def render():
         st.subheader("Data type distribution")
         dtype_df = profile["dtypes"].rename_axis("type").reset_index(name="count")
         fig = px.pie(dtype_df, names="type", values="count", hole=.62,
-                     color_discrete_sequence=["#171717", "#525252", "#a3a3a3", "#d4d4d4"])
-        fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)",
-                          font=dict(color="#171717"))
+                     color_discrete_sequence=["#737373", "#a3a3a3", "#d4d4d4", "#525252"])
+        fig = apply_plotly_theme(fig, st.session_state.get("theme_mode", "System"))
         st.plotly_chart(fig, use_container_width=True)
     st.subheader("Missing values")
     if not profile["missing_by_column"].empty:
         missing_df = profile["missing_by_column"].rename_axis("column").reset_index(name="missing")
-        fig = px.bar(missing_df, x="column", y="missing", color_discrete_sequence=["#404040"])
-        fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)",
-                          font=dict(color="#171717"))
+        fig = px.bar(missing_df, x="column", y="missing", color_discrete_sequence=["#737373"])
+        fig = apply_plotly_theme(fig, st.session_state.get("theme_mode", "System"))
         st.plotly_chart(fig, use_container_width=True)
     else:
         st.success("No missing values detected.")

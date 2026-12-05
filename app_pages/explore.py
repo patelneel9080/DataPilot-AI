@@ -26,7 +26,8 @@ def render():
                                   None if x == "None" else x,
                                   None if y == "None" else y,
                                   None if category == "None" else category,
-                                  aggregation)
+                                  aggregation,
+                                  st.session_state.get("theme_mode", "System"))
         st.plotly_chart(fig, use_container_width=True)
     except Exception as exc:
         st.error(f"The chart could not be created: {exc}")

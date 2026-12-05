@@ -2,10 +2,11 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from core.theme import apply_plotly_theme
 
 
 MAX_POINTS = 30_000
-MONOCHROME = ["#171717", "#525252", "#737373", "#a3a3a3", "#d4d4d4"]
+MONOCHROME = ["#737373", "#a3a3a3", "#d4d4d4", "#525252"]
 
 
 def sample_dataframe(df, max_points=MAX_POINTS):
@@ -14,7 +15,8 @@ def sample_dataframe(df, max_points=MAX_POINTS):
     return df.sample(n=max_points, random_state=42), True
 
 
-def make_chart(df, chart_type, x=None, y=None, category=None, aggregation="count"):
+def make_chart(df, chart_type, x=None, y=None, category=None, aggregation="count",
+               theme_mode="System"):
     data, sampled = sample_dataframe(df)
     columns = set(df.columns)
     x = x if x in columns else None
@@ -64,7 +66,8 @@ def make_chart(df, chart_type, x=None, y=None, category=None, aggregation="count
             fig.add_annotation(text="Select a dataset with at least two numerical columns",
                                showarrow=False, xref="paper", yref="paper", x=0.5, y=0.5)
         else:
-            fig = px.imshow(corr, text_auto=".2f", aspect="auto", color_continuous_scale="Greys", zmin=-1, zmax=1)
+            scale = "Greys_r" if theme_mode == "Black" else "Greys"
+            fig = px.imshow(corr, text_auto=".2f", aspect="auto", color_continuous_scale=scale, zmin=-1, zmax=1)
     elif chart_type == "Pie" and x:
         counts = data[x].value_counts(dropna=False).head(20)
         fig = px.pie(names=counts.index.astype(str), values=counts.values,
@@ -82,7 +85,4 @@ def make_chart(df, chart_type, x=None, y=None, category=None, aggregation="count
         else:
             fig.add_annotation(text="Select an X or Y axis",
                                showarrow=False, xref="paper", yref="paper", x=0.5, y=0.5)
-    fig.update_layout(template="plotly_white", margin=dict(l=20, r=20, t=40, b=20),
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color="#171717"), colorway=MONOCHROME)
-    return fig, sampled
+    return apply_plotly_theme(fig, theme_mode), sampled

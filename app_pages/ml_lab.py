@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from core.ml_engine import suggest_problem_type, train_models, feature_importance
+from core.theme import apply_plotly_theme
 from utils.validators import validate_target
 
 
@@ -77,25 +78,25 @@ def render():
                     fig.add_shape(type="line", x0=plot_df["Actual"].min(), y0=plot_df["Actual"].min(),
                                   x1=plot_df["Actual"].max(), y1=plot_df["Actual"].max(),
                                   line=dict(dash="dash", color="#737373"))
-                    fig.update_traces(marker_color="#171717")
-                    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)",
-                                      font=dict(color="#171717"))
+                    fig.update_traces(marker_color="#737373")
+                    fig = apply_plotly_theme(fig, st.session_state.get("theme_mode", "System"))
                     st.plotly_chart(fig, use_container_width=True)
                 else:
                     cm = best_result["confusion_matrix"]
                     if cm is not None:
+                        mode = st.session_state.get("theme_mode", "System")
+                        scale = "Greys_r" if mode == "Black" else "Greys"
                         fig = px.imshow(cm, text_auto=True, labels={"x": "Predicted", "y": "Actual"},
-                                        title="Confusion matrix", color_continuous_scale="Greys")
-                        fig.update_layout(template="plotly_white",
-                                          paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#171717"))
+                                        title="Confusion matrix", color_continuous_scale=scale)
+                        fig = apply_plotly_theme(fig, mode)
                         st.plotly_chart(fig, use_container_width=True)
             importance = feature_importance(best_result)
             if not importance.empty:
                 st.subheader("Feature importance")
                 st.caption("For tree and linear models; preprocessing-generated names are shown.")
                 fig = px.bar(importance.head(15), x="importance", y="feature", orientation="h",
-                             color_discrete_sequence=["#404040"])
-                fig.update_layout(template="plotly_white", yaxis={"categoryorder": "total ascending"},
-                                  paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#171717"))
+                             color_discrete_sequence=["#737373"])
+                fig.update_layout(yaxis={"categoryorder": "total ascending"})
+                fig = apply_plotly_theme(fig, st.session_state.get("theme_mode", "System"))
                 st.plotly_chart(fig, use_container_width=True)
             st.caption("Held-out test performance is an estimate for this dataset, not a guarantee of real-world performance.")

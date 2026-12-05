@@ -9,8 +9,11 @@ st.set_page_config(
 
 from components.sidebar import render_sidebar
 from core.data_loader import load_dataset, excel_sheet_names
+from core.theme import apply_plotly_theme
 from app_pages import overview, data_health, explore, ml_lab, insights, reports
 
+
+theme_mode = st.session_state.get("theme_mode", "System")
 
 st.markdown("""
 <style>
@@ -20,11 +23,17 @@ st.markdown("""
   --line: #e5e5e5;
   --surface: #ffffff;
   --subtle: #f5f5f5;
+  --sidebar: #fafafa;
+  --button: #ffffff;
+  --button-hover: #f5f5f5;
+  --primary-bg: #171717;
+  --primary-fg: #ffffff;
+  color-scheme: light;
 }
 .stApp { background: var(--surface); color: var(--ink); }
-header[data-testid="stHeader"] { background: rgba(255, 255, 255, .96); }
+header[data-testid="stHeader"] { background: var(--surface); }
 [data-testid="stSidebar"] {
-  background: #fafafa;
+  background: var(--sidebar);
   border-right: 1px solid var(--line);
 }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: var(--muted); }
@@ -40,21 +49,21 @@ header[data-testid="stHeader"] { background: rgba(255, 255, 255, .96); }
 [data-testid="stMetricValue"] { color: var(--ink); font-size: 1.55rem; }
 .stButton>button, .stDownloadButton>button {
   border-radius: 7px;
-  border: 1px solid #d4d4d4;
-  background: #ffffff;
+  border: 1px solid var(--line);
+  background: var(--button);
   color: var(--ink);
   transition: background .15s ease, border-color .15s ease;
 }
 .stButton>button[kind="primary"], .stDownloadButton>button[kind="primary"] {
-  background: #171717;
-  border-color: #171717;
-  color: #ffffff;
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-fg);
 }
 .stButton>button:hover, .stDownloadButton>button:hover {
-  border-color: #737373;
-  background: #f5f5f5;
+  border-color: var(--muted);
+  background: var(--button-hover);
 }
-.stButton>button[kind="primary"]:hover { background: #404040; color: #ffffff; }
+.stButton>button[kind="primary"]:hover { opacity: .84; color: var(--primary-fg); }
 .block-container { padding-top: 1.6rem; padding-bottom: 2.5rem; max-width: 1180px; }
 h1, h2, h3 { letter-spacing: -0.035em; color: var(--ink); }
 h1 { font-weight: 650; }
@@ -66,9 +75,44 @@ h1 { font-weight: 650; }
   color: var(--ink);
 }
 [data-testid="stAlert"] svg { filter: grayscale(1); }
+[data-baseweb="select"] > div, input, textarea {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.js-plotly-plot .plotly text { fill: var(--ink) !important; }
+.js-plotly-plot .plotly .gridlayer path,
+.js-plotly-plot .plotly .zerolinelayer path { stroke: var(--line) !important; }
 hr { border-color: var(--line); }
 </style>
 """, unsafe_allow_html=True)
+
+if theme_mode == "Black":
+    st.markdown("""
+    <style>
+    :root {
+      --ink: #f5f5f5; --muted: #a3a3a3; --line: #333333;
+      --surface: #111111; --subtle: #1b1b1b; --sidebar: #0a0a0a;
+      --button: #171717; --button-hover: #262626;
+      --primary-bg: #f5f5f5; --primary-fg: #111111;
+      color-scheme: dark;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+elif theme_mode == "System":
+    st.markdown("""
+    <style>
+    :root { color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f5f5f5; --muted: #a3a3a3; --line: #333333;
+        --surface: #111111; --subtle: #1b1b1b; --sidebar: #0a0a0a;
+        --button: #171717; --button-hover: #262626;
+        --primary-bg: #f5f5f5; --primary-fg: #111111;
+      }
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
 render_sidebar()
 
