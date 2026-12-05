@@ -26,9 +26,9 @@ DataPilot AI is a functional, no-code Streamlit application for data quality ana
 
 The application separates UI pages, core data/ML/report logic, reusable components, utilities, and tests. The Streamlit entrypoint is `streamlit_app.py`.
 
-## Screenshots
+## Screenshot
 
-Screenshots of Overview, Explore, ML Lab, and Reports can be added here as the product evolves.
+![DataPilot AI desktop overview](assets/datapilot-desktop.png)
 
 ## Local setup
 
