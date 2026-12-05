@@ -48,15 +48,26 @@ def render():
         elif not algorithms:
             st.error("Select at least one algorithm.")
         else:
-            with st.spinner("Training reproducible model pipelines..."):
-                try:
-                    result = train_models(df, target, features, problem_type, test_size,
-                                          int(seed), algorithms, int(cv))
-                    st.session_state["ml_result"] = result
-                    st.session_state["target"] = target
-                    st.success("Model comparison completed.")
-                except Exception as exc:
-                    st.error(f"Training could not be completed: {exc}")
+            progress_bar = st.progress(0, text="Preparing model comparison - 0%")
+            st.caption("Progress tracks completed models; runtime varies with dataset size and algorithm.")
+
+            def update_training_progress(fraction, message):
+                percent = round(fraction * 100)
+                progress_bar.progress(fraction, text=f"{message} - {percent}%")
+
+            try:
+                result = train_models(
+                    df, target, features, problem_type, test_size,
+                    int(seed), algorithms, int(cv),
+                    progress_callback=update_training_progress,
+                )
+                st.session_state["ml_result"] = result
+                st.session_state["target"] = target
+                progress_bar.progress(1.0, text="Training complete - 100%")
+                st.success("Model comparison completed.")
+            except Exception as exc:
+                progress_bar.empty()
+                st.error(f"Training could not be completed: {exc}")
     result = st.session_state.get("ml_result")
     if result:
         comparison = result["comparison"]

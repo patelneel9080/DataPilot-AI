@@ -1,3 +1,5 @@
+from typing import Callable, Optional
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -50,7 +52,8 @@ def feature_importance(result, feature_count_limit=20):
 
 
 def train_models(df, target, features, problem_type, test_size=.25, random_state=42,
-                 algorithms=None, cv=5):
+                 algorithms=None, cv=5,
+                 progress_callback: Optional[Callable[[float, str], None]] = None):
     if target not in df.columns:
         raise ValueError("The target column is invalid.")
     if not features:
@@ -115,7 +118,13 @@ def train_models(df, target, features, problem_type, test_size=.25, random_state
         models = {name: models[name] for name in algorithms if name in models}
     results = {}
     cv_details = {}
-    for name, estimator in models.items():
+    total_models = len(models)
+    for model_index, (name, estimator) in enumerate(models.items(), start=1):
+        if progress_callback is not None:
+            progress_callback(
+                (model_index - 1) / total_models,
+                f"Training {name} ({model_index}/{total_models})",
+            )
         try:
             pipe = Pipeline([("preprocessor", preprocessor), ("model", estimator)])
             pipe.fit(X_train, y_train)
@@ -164,6 +173,11 @@ def train_models(df, target, features, problem_type, test_size=.25, random_state
             cv_details[name] = cv_score
         except Exception as exc:
             results[name] = {"error": str(exc)}
+        if progress_callback is not None:
+            progress_callback(
+                model_index / total_models,
+                f"Completed {name} ({model_index}/{total_models})",
+            )
     comparison = []
     for name, result in results.items():
         row = {"model": name}

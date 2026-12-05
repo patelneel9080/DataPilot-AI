@@ -14,10 +14,10 @@ def render():
     st.session_state["insights"] = insights
     if not insights:
         st.success("No notable rules were triggered. This is an evidence-based result, not a claim that every pattern is absent.")
-    for item in insights:
+    for index, item in enumerate(insights):
         severity = item["severity"]
         icon = "🔴" if severity == "High" else "🟡" if severity == "Medium" else "🔵"
-        with st.container(border=True):
+        with st.container(border=True, key=f"insight_card_{index}"):
             st.markdown(f"**{icon} {item['title']}**")
             st.write(item["explanation"])
             st.caption(f"Evidence: {item['evidence']}")

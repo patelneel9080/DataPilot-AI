@@ -2,6 +2,8 @@
 
 **From raw data to meaningful decisions.**
 
+Made by **Neel Patel**.
+
 DataPilot AI is a functional, no-code Streamlit application for data quality analysis, exploration, machine learning experiments, insight generation, and professional reporting.
 
 > DataPilot AI uses only the uploaded dataset. It does not use external APIs or permanently store uploaded data.
@@ -16,7 +18,7 @@ DataPilot AI is a functional, no-code Streamlit application for data quality ana
 - Classification and regression model comparison
 - Stratified splits where appropriate, preprocessing pipelines, cross-validation, and leakage warnings
 - Rule-based insights and professional PDF reports
-- Minimal black-and-white interface with White, Black, and System appearance options
+- Minimal black-and-white interface with White, Black, and System appearance options in the top-right settings menu
 
 ## Project structure
 
@@ -39,7 +41,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Open the local URL printed by Streamlit (normally `http://localhost:8501`). Use the Theme selector in the sidebar to choose White, Black, or follow your operating system's appearance with System.
+Open the local URL printed by Streamlit (normally `http://localhost:8501`). Upload datasets from the bottom of the left sidebar. Use the top-right three-dot Settings menu to choose White, Black, or follow your operating system's appearance with System.
 
 ## Tests
 

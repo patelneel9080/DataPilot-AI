@@ -22,6 +22,22 @@ def test_regression_training():
     assert "Linear Regression" in result["comparison"]["model"].values
 
 
+def test_training_progress_callback_reports_completed_models():
+    df = pd.DataFrame({"feature": range(30), "target": [0, 1] * 15})
+    updates = []
+
+    train_models(
+        df, "target", ["feature"], "Classification",
+        algorithms=["Dummy baseline"], cv=0,
+        progress_callback=lambda fraction, message: updates.append((fraction, message)),
+    )
+
+    assert updates[0][0] == 0
+    assert updates[-1][0] == 1
+    assert all(0 <= fraction <= 1 for fraction, _ in updates)
+    assert "Completed Dummy baseline" in updates[-1][1]
+
+
 def test_target_leakage_rejected():
     df = pd.DataFrame({"x": range(20), "y": [0, 1] * 10})
     try:
