@@ -6,6 +6,8 @@ Made by **Neel Patel**.
 
 **GitHub repository:** [patelneel9080/DataPilot-AI](https://github.com/patelneel9080/DataPilot-AI)
 
+**Live app:** [datapilotai-neelpatel.streamlit.app](https://datapilotai-neelpatel.streamlit.app/)
+
 DataPilot AI is a functional, no-code Streamlit application for data quality analysis, exploration, machine learning experiments, insight generation, and professional reporting.
 
 > DataPilot AI uses only the uploaded dataset. It does not use external APIs or permanently store uploaded data.
