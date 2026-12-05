@@ -4,6 +4,8 @@
 
 Made by **Neel Patel**.
 
+**GitHub repository:** [patelneel9080/DataPilot-AI](https://github.com/patelneel9080/DataPilot-AI)
+
 DataPilot AI is a functional, no-code Streamlit application for data quality analysis, exploration, machine learning experiments, insight generation, and professional reporting.
 
 > DataPilot AI uses only the uploaded dataset. It does not use external APIs or permanently store uploaded data.
@@ -56,7 +58,7 @@ git init
 git add .
 git commit -m "Build DataPilot AI"
 git branch -M main
-git remote add origin <your-github-repository-url>
+git remote add origin https://github.com/patelneel9080/DataPilot-AI.git
 git push -u origin main
 ```
 
