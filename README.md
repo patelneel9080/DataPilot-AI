@@ -66,11 +66,12 @@ For an existing checkout, commit the changes and push with `git push`. Do not co
 
 ## Deploy to Streamlit Community Cloud
 
-1. Push the project to GitHub.
-2. Open Streamlit Community Cloud and create a new app.
-3. Select the repository and set the main file to `streamlit_app.py`.
-4. Install dependencies from `requirements.txt`.
-5. Deploy.
+1. Make sure the `main` branch on GitHub contains `streamlit_app.py` and `requirements.txt`.
+2. In the **GitHub URL** field, paste the app file URL:
+   `https://github.com/patelneel9080/DataPilot-AI/blob/main/streamlit_app.py`
+   Do not use the repository clone URL ending in `.git`; this field requires a URL to a `.py` file.
+3. Alternatively, switch to the interactive picker and select `patelneel9080/DataPilot-AI`, branch `main`, and `streamlit_app.py`.
+4. Deploy. Streamlit Community Cloud installs the dependencies listed in `requirements.txt`.
 
 ## Limitations
 
